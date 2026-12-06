@@ -778,6 +778,24 @@ textarea.input {
   touch-action: pan-y;
 }
 
+@keyframes detailSlideFromLeft {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes detailSlideFromRight {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.detail-content.slide-from-left {
+  animation: detailSlideFromLeft 0.18s ease-out;
+}
+
+.detail-content.slide-from-right {
+  animation: detailSlideFromRight 0.18s ease-out;
+}
+
 .detail-meta {
   background: var(--surface);
   border: 1px solid var(--border);

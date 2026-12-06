@@ -1117,7 +1117,7 @@ els.viewDetail.addEventListener(
 
 els.viewDetail.addEventListener(
   'touchend',
-  (e) => {
+  async (e) => {
     if (e.changedTouches.length !== 1 || !state.currentDetailCode) return;
     const dx = e.changedTouches[0].clientX - detailTouchStartX;
     const dy = e.changedTouches[0].clientY - detailTouchStartY;
@@ -1129,7 +1129,11 @@ els.viewDetail.addEventListener(
 
     const nextIdx = dx > 0 ? idx + 1 : idx - 1;
     if (nextIdx >= 0 && nextIdx < list.length) {
-      openDetail(list[nextIdx].code);
+      const animClass = dx > 0 ? 'slide-from-left' : 'slide-from-right';
+      await openDetail(list[nextIdx].code);
+      els.detailContent.classList.remove('slide-from-left', 'slide-from-right');
+      void els.detailContent.offsetWidth;
+      els.detailContent.classList.add(animClass);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
   },
