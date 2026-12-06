@@ -1,4 +1,4 @@
-const CACHE_NAME = 'embroidery-studio-v9';
+const CACHE_NAME = 'embroidery-studio-v10';
 const ASSETS = [
   './',
   './index.html',

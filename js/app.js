@@ -546,15 +546,51 @@ async function collectShareFiles(records) {
   return files;
 }
 
+async function normalizeFileForInstagram(file, fallbackName = 'design.jpg') {
+  const name = file.name || fallbackName;
+  const lower = name.toLowerCase();
+  let mime = file.type;
+  if (!mime) {
+    if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) mime = 'image/jpeg';
+    else if (lower.endsWith('.png')) mime = 'image/png';
+  }
+  if (mime === 'image/jpeg' || mime === 'image/png') {
+    if (file.type === mime) return file;
+    return new File([file], name, { type: mime, lastModified: file.lastModified });
+  }
+  // Convert WebP/HEIC/other formats to a temporary JPEG for Instagram (disk original stays untouched)
+  try {
+    const bitmap = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.95));
+    if (blob) {
+      const jpgName = name.replace(/\.[^.]+$/, '') + '.jpg';
+      return new File([blob], jpgName, { type: 'image/jpeg' });
+    }
+  } catch {
+    // Fall back to original file if browser cannot decode it
+  }
+  return file;
+}
+
 async function shareToInstagram(records) {
   const list = Array.isArray(records) ? records.filter(Boolean) : [records].filter(Boolean);
   if (list.length === 0) return;
 
-  const files = await collectShareFiles(list);
-  if (files.length === 0) {
+  const rawFiles = await collectShareFiles(list);
+  if (rawFiles.length === 0) {
     alert('No photos found to share. Make sure your embroidery folder is connected.');
     return;
   }
+
+  const files = await Promise.all(
+    rawFiles.map((f, idx) => normalizeFileForInstagram(f, `design-${idx + 1}.jpg`))
+  );
 
   if (navigator.share && navigator.canShare?.({ files })) {
     try {
