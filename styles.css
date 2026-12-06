@@ -112,7 +112,7 @@ code {
 
 .app-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.94rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -121,14 +121,27 @@ code {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   flex-shrink: 0;
 }
 
 .folder-actions {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   flex-wrap: nowrap;
+}
+
+.app-header .btn-sm {
+  min-height: 30px;
+  padding: 0 7px;
+  font-size: 0.72rem;
+}
+
+.app-header .btn-icon {
+  min-width: 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
 }
 
 .folder-status {
