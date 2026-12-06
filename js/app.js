@@ -313,16 +313,10 @@ function getSectionDesigns() {
   return state.designs;
 }
 
-function renderBrowse() {
-  els.socialSubnav.classList.toggle('hidden', state.section !== 'social');
-  els.socialTabReady.classList.toggle('active', state.socialFilter === 'ready');
-  els.socialTabPosted.classList.toggle('active', state.socialFilter === 'posted');
-
-  renderCategories();
-
+function getFilteredSortedDesigns() {
   const q = state.searchQuery.trim().toLowerCase();
   const baseList = getSectionDesigns();
-  const filtered = baseList
+  return baseList
     .filter((d) => {
       const matchesCat =
         state.activeCategory === 'All' ||
@@ -336,8 +330,19 @@ function renderBrowse() {
     .sort((a, b) => {
       const da = a.updatedAt || a.createdAt || '';
       const db = b.updatedAt || b.createdAt || '';
-      return state.sortOrder === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
+      const cmp = state.sortOrder === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
+      return cmp !== 0 ? cmp : a.code.localeCompare(b.code);
     });
+}
+
+function renderBrowse() {
+  els.socialSubnav.classList.toggle('hidden', state.section !== 'social');
+  els.socialTabReady.classList.toggle('active', state.socialFilter === 'ready');
+  els.socialTabPosted.classList.toggle('active', state.socialFilter === 'posted');
+
+  renderCategories();
+
+  const filtered = getFilteredSortedDesigns();
 
   els.sortNewest.classList.toggle('active', state.sortOrder === 'newest');
   els.sortOldest.classList.toggle('active', state.sortOrder === 'oldest');
@@ -1121,6 +1126,40 @@ els.btnExportOne.addEventListener('click', () => {
   const rec = state.designs.find((d) => d.code === state.currentDetailCode);
   exportSingleDesignZip(rec);
 });
+
+// Pinterest-style horizontal swipe in Design Detail (swipe right -> next design, swipe left -> previous)
+let detailTouchStartX = 0;
+let detailTouchStartY = 0;
+els.detailContent.addEventListener(
+  'touchstart',
+  (e) => {
+    if (e.touches.length !== 1) return;
+    detailTouchStartX = e.touches[0].clientX;
+    detailTouchStartY = e.touches[0].clientY;
+  },
+  { passive: true }
+);
+
+els.detailContent.addEventListener(
+  'touchend',
+  (e) => {
+    if (e.changedTouches.length !== 1 || !state.currentDetailCode) return;
+    const dx = e.changedTouches[0].clientX - detailTouchStartX;
+    const dy = e.changedTouches[0].clientY - detailTouchStartY;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+
+    const list = getFilteredSortedDesigns();
+    const idx = list.findIndex((d) => d.code === state.currentDetailCode);
+    if (idx === -1) return;
+
+    const nextIdx = dx > 0 ? idx + 1 : idx - 1;
+    if (nextIdx >= 0 && nextIdx < list.length) {
+      openDetail(list[nextIdx].code);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  },
+  { passive: true }
+);
 
 function handleHashRoute() {
   const match = window.location.hash.match(/^#design=(.+)$/);
