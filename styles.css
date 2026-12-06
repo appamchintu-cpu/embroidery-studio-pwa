@@ -98,38 +98,37 @@ code {
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .brand-icon {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   color: var(--primary);
   flex-shrink: 0;
 }
 
 .app-title {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
 .folder-actions {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex-wrap: nowrap;
 }
 
 .folder-status {
@@ -194,14 +193,16 @@ code {
 }
 
 .btn-sm {
-  min-height: 34px;
-  padding: 0 11px;
-  font-size: 0.8rem;
+  min-height: 32px;
+  padding: 0 8px;
+  font-size: 0.76rem;
 }
 
 .btn-icon {
-  min-width: 34px;
-  padding: 0 8px;
+  min-width: 32px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
 }
 
 .btn-block {
@@ -730,7 +731,8 @@ textarea.input {
 .detail-actions {
   display: flex;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
 }
 
 .detail-content {

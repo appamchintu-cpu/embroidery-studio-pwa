@@ -601,7 +601,11 @@ async function shareToInstagram(records) {
     }
   }
 
-  alert('Direct image sharing to Instagram is supported on mobile browsers (Android Chrome / Samsung Internet).');
+  const codes = list.map((r) => r.code).join(', ');
+  const folderName = state.rootHandle?.name || 'Embroidery';
+  if (confirm(`Direct Instagram share from the browser is unavailable here.\n\nYour original photo(s) are already in "${folderName}/${codes}" (no duplicate needed).\n\nOpen Instagram now?`)) {
+    window.open('https://www.instagram.com/', '_blank', 'noopener');
+  }
 }
 
 async function shareDesigns(records, customerMode = false) {
