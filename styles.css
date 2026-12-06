@@ -774,6 +774,10 @@ textarea.input {
   gap: 14px;
 }
 
+#view-detail {
+  touch-action: pan-y;
+}
+
 .detail-meta {
   background: var(--surface);
   border: 1px solid var(--border);

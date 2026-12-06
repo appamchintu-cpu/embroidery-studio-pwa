@@ -490,23 +490,11 @@ async function openDetail(code) {
       ${record.name ? `<p class="detail-name">${escapeHtml(record.name)}</p>` : ''}
       <div class="detail-tags">
         ${(record.categories || []).map((c) => `<span class="tag">${escapeHtml(c)}</span>`).join('')}
-        ${!isCustomer && record.socialPosted ? '<span class="tag tag-success">Posted to Social</span>' : ''}
       </div>
       ${record.notes && !isCustomer ? `<p class="detail-notes">${escapeHtml(record.notes)}</p>` : ''}
       ${!isCustomer ? `<p class="detail-dates">Created: ${formatDate(record.createdAt)} | Updated: ${formatDate(record.updatedAt)}</p>` : ''}
-      <div id="detail-social-bar" class="social-bar ${isCustomer ? 'hidden' : ''}"></div>
     </div>
   `;
-
-  if (!isCustomer) {
-    const bar = document.getElementById('detail-social-bar');
-    const toggleBtn = document.createElement('button');
-    toggleBtn.type = 'button';
-    toggleBtn.className = 'btn btn-sm btn-outline';
-    toggleBtn.textContent = record.socialPosted ? 'Unmark Social Posted' : 'Mark Posted to Social';
-    toggleBtn.addEventListener('click', () => toggleSocialPosted(record));
-    bar.appendChild(toggleBtn);
-  }
 
   if (!state.hasPermission) {
     const warn = document.createElement('div');
@@ -522,19 +510,6 @@ async function openDetail(code) {
   if (record.completedFiles?.length) {
     await appendPhotoGroup('Completed Embroidery Photos', record.completedFiles, record.code);
   }
-}
-
-async function toggleSocialPosted(record) {
-  if (!state.rootHandle || !state.hasPermission) return;
-  const updated = await updateDesignMetadata(state.rootHandle, {
-    ...record,
-    socialPosted: !record.socialPosted,
-    socialPostedAt: !record.socialPosted ? new Date().toISOString() : null
-  });
-  await putDesignIndex(updated);
-  const idx = state.designs.findIndex((d) => d.code === updated.code);
-  if (idx >= 0) state.designs[idx] = updated;
-  openDetail(updated.code);
 }
 
 function getDesignUrl(code) {
@@ -1130,7 +1105,7 @@ els.btnExportOne.addEventListener('click', () => {
 // Pinterest-style horizontal swipe in Design Detail (swipe right -> next design, swipe left -> previous)
 let detailTouchStartX = 0;
 let detailTouchStartY = 0;
-els.detailContent.addEventListener(
+els.viewDetail.addEventListener(
   'touchstart',
   (e) => {
     if (e.touches.length !== 1) return;
@@ -1140,13 +1115,13 @@ els.detailContent.addEventListener(
   { passive: true }
 );
 
-els.detailContent.addEventListener(
+els.viewDetail.addEventListener(
   'touchend',
   (e) => {
     if (e.changedTouches.length !== 1 || !state.currentDetailCode) return;
     const dx = e.changedTouches[0].clientX - detailTouchStartX;
     const dy = e.changedTouches[0].clientY - detailTouchStartY;
-    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
 
     const list = getFilteredSortedDesigns();
     const idx = list.findIndex((d) => d.code === state.currentDetailCode);
