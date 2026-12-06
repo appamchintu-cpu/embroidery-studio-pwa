@@ -101,7 +101,13 @@
       </div>
 
       <div id="category-chips" class="chips" aria-label="Category filter"></div>
-      <div id="design-count" class="design-count"></div>
+      <div class="browse-meta">
+        <div id="design-count" class="design-count"></div>
+        <div class="sort-chips" role="group" aria-label="Sort by date">
+          <button id="sort-newest" class="chip active" type="button">Newest</button>
+          <button id="sort-oldest" class="chip" type="button">Oldest</button>
+        </div>
+      </div>
       <div id="design-grid" class="design-grid"></div>
       <div id="empty-state" class="empty-state hidden">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">

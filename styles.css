@@ -460,10 +460,29 @@ textarea.input {
   border-color: var(--primary);
 }
 
+.browse-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 .design-count {
   font-size: 0.82rem;
   color: var(--muted);
-  margin-bottom: 10px;
+}
+
+.sort-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sort-chips .chip {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 0.76rem;
 }
 
 /* Grid */

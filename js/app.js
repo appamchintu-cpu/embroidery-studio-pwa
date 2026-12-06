@@ -28,6 +28,7 @@ const state = {
   section: 'all', // 'all' | 'social' | 'catalog'
   socialFilter: 'ready', // 'ready' | 'posted'
   activeCategory: 'All',
+  sortOrder: 'newest', // 'newest' | 'oldest'
   searchQuery: '',
   selectMode: false,
   selectedCodes: new Set(),
@@ -77,6 +78,8 @@ const els = {
   btnInstagramSelected: document.getElementById('btn-instagram-selected'),
   btnShareSelected: document.getElementById('btn-share-selected'),
   categoryChips: document.getElementById('category-chips'),
+  sortNewest: document.getElementById('sort-newest'),
+  sortOldest: document.getElementById('sort-oldest'),
   categorySuggestions: document.getElementById('category-suggestions'),
   designCount: document.getElementById('design-count'),
   designGrid: document.getElementById('design-grid'),
@@ -319,16 +322,25 @@ function renderBrowse() {
 
   const q = state.searchQuery.trim().toLowerCase();
   const baseList = getSectionDesigns();
-  const filtered = baseList.filter((d) => {
-    const matchesCat =
-      state.activeCategory === 'All' ||
-      (d.categories || []).includes(state.activeCategory);
-    const matchesQuery =
-      !q ||
-      d.code.toLowerCase().includes(q) ||
-      (d.name || '').toLowerCase().includes(q);
-    return matchesCat && matchesQuery;
-  });
+  const filtered = baseList
+    .filter((d) => {
+      const matchesCat =
+        state.activeCategory === 'All' ||
+        (d.categories || []).includes(state.activeCategory);
+      const matchesQuery =
+        !q ||
+        d.code.toLowerCase().includes(q) ||
+        (d.name || '').toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    })
+    .sort((a, b) => {
+      const da = a.updatedAt || a.createdAt || '';
+      const db = b.updatedAt || b.createdAt || '';
+      return state.sortOrder === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
+    });
+
+  els.sortNewest.classList.toggle('active', state.sortOrder === 'newest');
+  els.sortOldest.classList.toggle('active', state.sortOrder === 'oldest');
 
   els.designCount.textContent = `${filtered.length} design${filtered.length === 1 ? '' : 's'}`;
   els.btnSelectMode.textContent = state.selectMode ? 'Done' : 'Select';
@@ -1018,6 +1030,16 @@ els.btnCancelUpload.addEventListener('click', () => {
 
 els.searchInput.addEventListener('input', (e) => {
   state.searchQuery = e.target.value;
+  renderBrowse();
+});
+
+els.sortNewest.addEventListener('click', () => {
+  state.sortOrder = 'newest';
+  renderBrowse();
+});
+
+els.sortOldest.addEventListener('click', () => {
+  state.sortOrder = 'oldest';
   renderBrowse();
 });
 
