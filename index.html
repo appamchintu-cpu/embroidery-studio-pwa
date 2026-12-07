@@ -14,283 +14,47 @@
   <header class="app-header">
     <div class="header-row">
       <div class="brand">
-        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 5L5 19" />
-          <path d="M16 5a3 3 0 0 1 3 3c0 2-2 3-4 3s-4 1-4 3a3 3 0 0 0 3 3" />
-          <circle cx="19" cy="5" r="1.5" />
-        </svg>
-        <h1 id="app-title" class="app-title">Embroidery Studio</h1>
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5L5 19" /><path d="M16 5a3 3 0 0 1 3 3c0 2-2 3-4 3s-4 1-4 3a3 3 0 0 0 3 3" /><circle cx="19" cy="5" r="1.5" /></svg>
+        <h1 class="app-title">Embroidery Studio</h1>
       </div>
-
       <div class="header-right">
-        <button id="btn-theme" class="btn btn-sm btn-ghost btn-icon" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
-          <svg id="icon-theme-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="icon-theme-sun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        </button>
-
-        <div id="shop-header-actions" class="folder-actions">
-          <button id="btn-backup" class="btn btn-sm btn-ghost hidden" type="button">Backup</button>
-          <button id="btn-rescan" class="btn btn-sm btn-ghost hidden" type="button" title="Rescan folder">Rescan</button>
-          <button id="btn-folder" class="btn btn-sm btn-outline" type="button">Connect</button>
-        </div>
-
-        <div id="customer-header-actions" class="folder-actions hidden">
-          <button id="btn-exit-customer" class="btn btn-sm btn-primary" type="button">Exit Customer Mode</button>
-        </div>
+        <button id="btn-theme" class="btn btn-sm btn-ghost btn-icon" type="button" aria-label="Toggle theme"><svg id="icon-theme-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg id="icon-theme-sun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>
+        <button id="btn-settings" class="btn btn-sm btn-ghost btn-icon" type="button" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.1 2.1-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56v.1h-3v-.1A1.7 1.7 0 0 0 10.7 18.6a1.7 1.7 0 0 0-1.88.34l-.06.06-2.1-2.1.06-.06A1.7 1.7 0 0 0 7.06 15 1.7 1.7 0 0 0 5.5 14H5.4v-3h.1A1.7 1.7 0 0 0 7.06 10a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.1-2.1.06.06A1.7 1.7 0 0 0 10.7 6.36a1.7 1.7 0 0 0 1.03-1.56V4.7h3v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.1 2.1-.06.06A1.7 1.7 0 0 0 19.4 10c.22.64.82 1.05 1.5 1.05h.1v3h-.1c-.68 0-1.28.41-1.5 1.05Z"/></svg></button>
       </div>
     </div>
-
-    <p id="folder-status" class="folder-status">
-      <span id="folder-dot" class="status-dot"></span>
-      <span id="folder-status-text">No phone folder connected yet.</span>
-    </p>
+    <p id="folder-status" class="folder-status"><span id="folder-dot" class="status-dot"></span><span id="folder-status-text">No folder connected.</span></p>
   </header>
 
-  <main id="app-main" class="app-main">
-    <section id="unsupported-banner" class="banner banner-warn hidden">
-      <strong>Filesystem Access Unavailable</strong>
-      <p id="unsupported-msg"></p>
-    </section>
-
+  <main class="app-main">
+    <section id="unsupported-banner" class="banner banner-warn hidden"><strong>Filesystem Access Unavailable</strong><p id="unsupported-msg"></p></section>
     <section id="setup-card" class="card setup-card">
-      <div class="setup-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-        </svg>
-      </div>
-      <h2>Connect Your Embroidery Folder</h2>
-      <p>
-        Designs and original photos are saved directly in a folder on your phone
-        (for example, <code>Documents/Embroidery</code>) — never compressed.
-      </p>
-      <button id="btn-setup-folder" class="btn btn-primary btn-block" type="button">
-        Select or Create Folder
-      </button>
+      <div class="setup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+      <h2>Connect Your Embroidery Folder</h2><p>Designs and original photos stay in a folder on your phone and are never compressed.</p>
+      <button id="btn-setup-folder" class="btn btn-primary btn-block" type="button">Connect Folder</button>
     </section>
 
-    <!-- VIEW: BROWSE -->
     <section id="view-browse" class="view hidden">
-      <div id="social-subnav" class="subnav hidden">
-        <button id="social-tab-ready" class="subtab active" type="button">Ready to Post</button>
-        <button id="social-tab-posted" class="subtab" type="button">Posted</button>
-      </div>
-
-      <div class="toolbar toolbar-row">
-        <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-          </svg>
-          <input
-            id="search-input"
-            class="input input-search"
-            type="search"
-            placeholder="Search design code (e.g. JC001)..."
-            autocomplete="off"
-          />
-        </div>
-        <button id="btn-select-mode" class="btn btn-sm btn-outline" type="button">Select</button>
-      </div>
-
-      <div id="selection-bar" class="selection-bar hidden">
-        <span id="selection-count">0 selected</span>
-        <div class="selection-actions">
-          <button id="btn-clear-selection" class="btn btn-sm btn-ghost" type="button">Clear</button>
-          <button id="btn-instagram-selected" class="btn btn-sm btn-outline" type="button">Instagram</button>
-          <button id="btn-share-selected" class="btn btn-sm btn-primary" type="button">WhatsApp</button>
-        </div>
-      </div>
-
+      <div class="toolbar"><div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="search-input" class="input input-search" type="search" placeholder="Search design code (e.g. JC001)..." autocomplete="off" /></div></div>
+      <div id="selection-bar" class="selection-bar hidden"><span id="selection-count">0 selected</span><div class="selection-actions"><button id="btn-clear-selection" class="btn btn-sm btn-ghost" type="button">Clear</button><button id="btn-instagram-selected" class="btn btn-sm btn-outline" type="button">Instagram</button><button id="btn-share-selected" class="btn btn-sm btn-primary" type="button">WhatsApp</button></div></div>
       <div id="category-chips" class="chips" aria-label="Category filter"></div>
-      <div class="browse-meta">
-        <div id="design-count" class="design-count"></div>
-        <div class="sort-chips" role="group" aria-label="Sort by date">
-          <button id="sort-newest" class="chip active" type="button">Newest</button>
-          <button id="sort-oldest" class="chip" type="button">Oldest</button>
-        </div>
-      </div>
-      <div id="design-grid" class="design-grid"></div>
-      <div id="empty-state" class="empty-state hidden">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
-        </svg>
-        <p>No designs found.</p>
-      </div>
+      <div class="browse-meta"><div id="design-count" class="design-count"></div><div class="sort-chips" role="group" aria-label="Sort by date"><button id="sort-newest" class="chip active" type="button">Newest</button><button id="sort-oldest" class="chip" type="button">Oldest</button></div></div>
+      <div id="design-grid" class="design-grid"></div><div id="empty-state" class="empty-state hidden"><p>No designs found.</p></div>
     </section>
 
-    <!-- VIEW: UPLOAD / EDIT DESIGN -->
-    <section id="view-upload" class="view hidden">
-      <div class="view-header">
-        <h2 id="form-title">New Design</h2>
-        <button id="btn-cancel-upload" class="btn btn-sm btn-ghost" type="button">Cancel</button>
-      </div>
+    <section id="view-upload" class="view hidden"><div class="view-header"><h2 id="form-title">New Design</h2><button id="btn-cancel-upload" class="btn btn-sm btn-ghost" type="button">Cancel</button></div><form id="design-form" class="design-form">
+      <div class="form-card"><div class="field"><label for="input-code">Design Code <span class="req">*</span></label><input id="input-code" class="input" type="text" required placeholder="e.g. JC001" autocomplete="off" /></div><div class="field"><label for="input-name">Design Name (optional)</label><input id="input-name" class="input" type="text" /></div><div class="field-row"><div class="field"><label for="input-cat1">Category 1 <span class="req">*</span></label><input id="input-cat1" class="input" type="text" required list="category-suggestions" /></div><div class="field"><label for="input-cat2">Category 2 (optional)</label><input id="input-cat2" class="input" type="text" list="category-suggestions" /></div></div><datalist id="category-suggestions"></datalist><div class="field"><label for="input-notes">Notes (optional)</label><textarea id="input-notes" class="input" rows="2"></textarea></div></div>
+      <div class="form-card"><div class="field"><label>Supplier / Reference Photo</label><div class="picker-row"><label class="btn btn-outline picker-btn">Camera<input id="ref-camera" type="file" accept="image/*" capture="environment" hidden /></label><label class="btn btn-outline picker-btn">Gallery<input id="ref-gallery" type="file" accept="image/*" hidden /></label></div><div id="ref-preview" class="preview-strip"></div></div></div>
+      <div class="form-card"><div class="field"><label>Completed Embroidery Photos</label><div class="picker-row"><label class="btn btn-outline picker-btn">Camera<input id="comp-camera" type="file" accept="image/*" capture="environment" hidden /></label><label class="btn btn-outline picker-btn">Gallery (Multiple)<input id="comp-gallery" type="file" accept="image/*" multiple hidden /></label></div><div id="comp-preview" class="preview-strip"></div></div></div>
+      <div id="upload-status" class="upload-status hidden"></div><button id="btn-save-design" class="btn btn-primary btn-block" type="submit">Save Design to Phone</button>
+    </form></section>
 
-      <form id="design-form" class="design-form">
-        <div class="form-card">
-          <div class="field">
-            <label for="input-code">Design Code <span class="req">*</span></label>
-            <input id="input-code" class="input" type="text" required placeholder="e.g. JC001" autocomplete="off" />
-            <small class="hint">Creates folder <code>&lt;YourFolder&gt;/&lt;CODE&gt;/</code></small>
-          </div>
+    <section id="view-detail" class="view hidden"><div class="view-header"><button id="btn-back" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg></button><div class="detail-actions"><button id="btn-share-instagram" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Share to Instagram"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg></button><button id="btn-share-design" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Share"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5M8 13l8 5"/></svg></button><button id="btn-export-one" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Export ZIP"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg></button><button id="btn-edit" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 20 4-1 11-11-3-3L5 16l-1 4Z"/><path d="m14 6 3 3"/></svg></button><button id="btn-delete" class="btn btn-sm btn-danger btn-icon" type="button" aria-label="Delete"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6m4-6v6M9 7l1-3h4l1 3m-9 0 1 13h10l1-13"/></svg></button></div></div><div id="detail-content" class="detail-content"></div></section>
 
-          <div class="field">
-            <label for="input-name">Design Name (optional)</label>
-            <input id="input-name" class="input" type="text" placeholder="e.g. Peacock Neckline" />
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="input-cat1">Category 1 <span class="req">*</span></label>
-              <input id="input-cat1" class="input" type="text" required placeholder="e.g. Blouse" list="category-suggestions" />
-            </div>
-            <div class="field">
-              <label for="input-cat2">Category 2 (optional)</label>
-              <input id="input-cat2" class="input" type="text" placeholder="e.g. Bridal" list="category-suggestions" />
-            </div>
-          </div>
-          <datalist id="category-suggestions"></datalist>
-
-          <div class="field">
-            <label for="input-notes">Notes (optional)</label>
-            <textarea id="input-notes" class="input" rows="2" placeholder="Thread colors, stitch count, fabric notes..."></textarea>
-          </div>
-        </div>
-
-        <div class="form-card">
-          <div class="field">
-            <label>Supplier / Reference Photo</label>
-            <div class="picker-row">
-              <label class="btn btn-outline picker-btn">
-                Camera
-                <input id="ref-camera" type="file" accept="image/*" capture="environment" hidden />
-              </label>
-              <label class="btn btn-outline picker-btn">
-                Gallery
-                <input id="ref-gallery" type="file" accept="image/*" hidden />
-              </label>
-            </div>
-            <div id="ref-preview" class="preview-strip"></div>
-          </div>
-        </div>
-
-        <div class="form-card">
-          <div class="field">
-            <label>Completed Embroidery Photos</label>
-            <div class="picker-row">
-              <label class="btn btn-outline picker-btn">
-                Camera
-                <input id="comp-camera" type="file" accept="image/*" capture="environment" hidden />
-              </label>
-              <label class="btn btn-outline picker-btn">
-                Gallery (Multiple)
-                <input id="comp-gallery" type="file" accept="image/*" multiple hidden />
-              </label>
-            </div>
-            <div id="comp-preview" class="preview-strip"></div>
-          </div>
-        </div>
-
-        <div id="upload-status" class="upload-status hidden"></div>
-
-        <button id="btn-save-design" class="btn btn-primary btn-block" type="submit">
-          Save Design to Phone
-        </button>
-      </form>
-    </section>
-
-    <!-- VIEW: DESIGN DETAIL -->
-    <section id="view-detail" class="view hidden">
-      <div class="view-header">
-        <button id="btn-back" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Back" title="Back">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div id="detail-actions-shop" class="detail-actions">
-          <button id="btn-share-instagram" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Share to Instagram" title="Share to Instagram">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-          </button>
-          <button id="btn-share-design" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Share" title="Share">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          </button>
-          <button id="btn-export-one" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Export ZIP" title="Export ZIP">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          </button>
-          <button id="btn-edit" class="btn btn-sm btn-outline btn-icon" type="button" aria-label="Edit" title="Edit">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          </button>
-          <button id="btn-delete" class="btn btn-sm btn-danger btn-icon" type="button" aria-label="Delete" title="Delete">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-          </button>
-        </div>
-        <div id="detail-actions-customer" class="detail-actions hidden">
-          <button id="btn-customer-share" class="btn btn-sm btn-primary" type="button">Share with Shop</button>
-        </div>
-      </div>
-
-      <div id="detail-content" class="detail-content"></div>
-    </section>
-
-    <!-- VIEW: BACKUP & RESTORE -->
-    <section id="view-backup" class="view hidden">
-      <div class="view-header">
-        <h2>Backup &amp; Restore</h2>
-        <button id="btn-close-backup" class="btn btn-sm btn-ghost" type="button">Close</button>
-      </div>
-
-      <div class="backup-stack">
-        <div class="card">
-          <div class="backup-card-head">
-            <div class="backup-icon" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            </div>
-            <h3>Export Complete Catalog (ZIP)</h3>
-          </div>
-          <p class="hint">
-            Packs all designs and untouched original photos using the <code>Embroidery/&lt;CODE&gt;/</code> folder layout.
-          </p>
-          <button id="btn-export-all" class="btn btn-primary btn-block" type="button">
-            Export Full Catalog ZIP
-          </button>
-        </div>
-
-        <div class="card">
-          <div class="backup-card-head">
-            <div class="backup-icon" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </div>
-            <h3>Import Backup (ZIP)</h3>
-          </div>
-          <p class="hint">
-            Restores designs into your connected phone folder. Original photos are preserved without compression.
-          </p>
-          <label class="btn btn-outline btn-block">
-            Select Backup ZIP File
-            <input id="input-import-zip" type="file" accept=".zip,application/zip" hidden />
-          </label>
-        </div>
-
-        <div id="backup-status" class="banner banner-success hidden"></div>
-      </div>
-    </section>
+    <section id="view-settings" class="view hidden"><div class="view-header"><h2>Settings</h2><button id="btn-close-settings" class="btn btn-sm btn-ghost" type="button">Close</button></div><div class="backup-stack"><div class="card"><h3>Folder</h3><p class="hint">Connect a different folder or rescan your current one.</p><div class="settings-actions"><button id="btn-change-folder" class="btn btn-outline" type="button">Change Folder</button><button id="btn-rescan" class="btn btn-outline" type="button">Rescan</button></div></div><div class="card"><h3>Backup & Restore</h3><p class="hint">Original photos are kept without compression.</p><button id="btn-export-all" class="btn btn-primary btn-block" type="button">Export Full Catalog ZIP</button><label class="btn btn-outline btn-block">Select Backup ZIP File<input id="input-import-zip" type="file" accept=".zip,application/zip" hidden /></label></div><div id="backup-status" class="banner banner-success hidden"></div></div></section>
   </main>
-
-  <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Main navigation">
-    <button id="nav-all" class="nav-btn active" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      <span>All</span>
-    </button>
-    <button id="nav-social" class="nav-btn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      <span>Social</span>
-    </button>
-    <button id="nav-catalog" class="nav-btn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Catalog</span>
-    </button>
-    <button id="nav-upload" class="nav-btn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-      <span>+ Upload</span>
-    </button>
-  </nav>
-
-  <script type="module" src="./js/app.js"></script>
+  <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Main navigation"><button id="nav-all" class="nav-btn active" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>All Designs</span></button><button id="nav-upload" class="nav-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Upload</span></button></nav>
+  <dialog id="connect-dialog" class="connect-dialog"><h2>Connect your folder?</h2><p>Select the folder that contains your embroidery designs.</p><div class="dialog-actions"><button id="btn-connect-later" class="btn btn-ghost" type="button">Not now</button><button id="btn-connect-now" class="btn btn-primary" type="button">Connect Folder</button></div></dialog>
+  <dialog id="photo-viewer" class="photo-viewer"><div class="photo-viewer-actions"><button id="btn-photo-zoom-out" class="btn btn-sm btn-ghost btn-icon" type="button" aria-label="Zoom out"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M8 11h6m5 8-3.5-3.5"/></svg></button><button id="btn-photo-zoom-reset" class="btn btn-sm btn-ghost" type="button">Fit</button><button id="btn-photo-zoom-in" class="btn btn-sm btn-ghost btn-icon" type="button" aria-label="Zoom in"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M8 11h6m-3-3v6m8 5-3.5-3.5"/></svg></button><button id="btn-close-photo-viewer" class="btn btn-sm btn-ghost btn-icon" type="button" aria-label="Close photo">×</button></div><div class="photo-viewer-canvas"><img id="photo-viewer-image" alt="" /></div></dialog>
+  <script type="module" src="./js/app.js?v=23"></script>
 </body>
 </html>
